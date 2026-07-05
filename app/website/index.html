@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart QR Billing & Store Management | Retail Scan-and-Pay Platform</title>
+    <meta name="description" content="Empower your retail store with Smart QR Billing. Owner dashboard, real-time inventory, instant QR code generation, and queue-free customer scan-and-pay with Razorpay UPI.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Header / Navigation -->
+    <header class="app-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+                    <path d="M7 7H13V13H7V7ZM9 9V11H11V9H9Z" fill="white"/>
+                    <path d="M19 7H25V13H19V7ZM21 9V11H23V9H21Z" fill="white"/>
+                    <path d="M7 19H13V25H7V19ZM9 21V23H11V21H9Z" fill="white"/>
+                    <path d="M19 19H21V21H19V19ZM23 23H25V25H23V23ZM23 19H25V21H23V19ZM19 23H21V25H19V23ZM21 21H23V23H21V21Z" fill="white"/>
+                    <path d="M15 7H17V17H15V7ZM15 19H17V25H15V19ZM7 15H25V17H7V15Z" fill="white"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#4F46E5"/>
+                            <stop offset="1" stop-color="#7C3AED"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">SmartQR <span class="accent-text">Billing</span></span>
+            </a>
+            <nav class="main-nav">
+                <a href="#features">Features</a>
+                <a href="#simulator">Interactive Demo</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#simulator" class="btn btn-primary btn-glow" id="nav-cta">Try Live Demo</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge">Next-Gen Retail Platform</span>
+                    <h1 class="hero-title">Retail, Simplified.<br><span class="gradient-text">Scan. Bill. Go.</span></h1>
+                    <p class="hero-description">A production-ready Flutter app and Appwrite backend that eliminates checkout queues. Let customers self-checkout using UPI, while store owners manage inventory, view analytics, and generate QR invoices instantly.</p>
+                    <div class="hero-actions">
+                        <a href="#simulator" class="btn btn-primary btn-lg btn-glow">Try Interactive Demo</a>
+                        <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">0</span>
+                            <span class="stat-lbl">Queue Wait Time</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">3x</span>
+                            <span class="stat-lbl">Faster Checkout</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-lbl">Digital Receipts</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-mockup">
+                        <div class="phone-frame-container">
+                            <div class="phone-glass">
+                                <div class="phone-screen">
+                                    <div class="hero-phone-content">
+                                        <div class="notch"></div>
+                                        <div class="hero-phone-header">
+                                            <span>Quick Scan</span>
+                                            <div class="wifi-icon">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+                                            </div>
+                                        </div>
+                                        <div class="hero-scanner-box">
+                                            <div class="scanner-laser"></div>
+                                            <svg class="scanner-frame" width="140" height="140" viewBox="0 0 100 100">
+                                                <path d="M 20,4 L 4,4 L 4,20" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                                                <path d="M 80,4 L 96,4 L 96,20" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                                                <path d="M 20,96 L 4,96 L 4,80" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                                                <path d="M 80,96 L 96,96 L 96,80" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                                            </svg>
+                                            <div class="mock-qr-inside">
+                                                <svg width="60" height="60" viewBox="0 0 24 24" fill="#94A3B8"><path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm14-2h4v4h-4V2zm0 6h4v4h-4V8zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm10-2h4v4h-4v-4zm4 4h4v4h-4v-4zm-4 4h4v4h-4v-4zm4-10h4v4h-4V8zm-4-6h4v4h-4V2z"/></svg>
+                                            </div>
+                                        </div>
+                                        <div class="hero-phone-bill">
+                                            <div class="flex-between">
+                                                <span>Subtotal</span>
+                                                <span>₹1,249.00</span>
+                                            </div>
+                                            <div class="flex-between discount-row">
+                                                <span>Coupon Save</span>
+                                                <span>-₹150.00</span>
+                                            </div>
+                                            <div class="divider"></div>
+                                            <div class="flex-between bold-row">
+                                                <span>Total Bill</span>
+                                                <span class="green-text">₹1,099.00</span>
+                                            </div>
+                                            <button class="mock-pay-btn" disabled>Pay via UPI</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Comprehensive Toolkit</span>
+                    <h2 class="section-title">Built for Two Roles, One Smooth Workflow</h2>
+                    <p class="section-subtitle">Whether you are running the store or shopping inside it, SmartQR Billing makes everything run instantly.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Column 1: For Owners -->
+                    <div class="feature-column">
+                        <div class="role-header-banner owner-banner">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <h3>For Store Owners</h3>
+                        </div>
+                        
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon owner-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </div>
+                            <div class="feature-info">
+                                <h4>Analytics Dashboard</h4>
+                                <p>Track total revenue, customer count, order trends, and average ticket size through beautiful interactive charts.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon owner-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.89 2.24a2 2 0 0 0-1.78 0L3 6.12A2 2 0 0 0 2 7.91v8.18a2 2 0 0 0 1 1.79l8.11 3.88a2 2 0 0 0 1.78 0L21 17.88a2 2 0 0 0 1-1.79V7.91a2 2 0 0 0-1-1.79L12.89 2.24z"/></svg>
+                            </div>
+                            <div class="feature-info">
+                                <h4>Inventory & Low Stock Alerts</h4>
+                                <p>Set up automatic warning thresholds. Receive visual flags and status indicators when products run low.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon owner-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            </div>
+                            <div class="feature-info">
+                                <h4>Printable QR Code PDFs</h4>
+                                <p>Export single product labels or batch generate store QR code catalogs into printable PDFs with high-resolution codes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: For Customers -->
+                    <div class="feature-column">
+                        <div class="role-header-banner customer-banner">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <h3>For Shoppers</h3>
+                        </div>
+
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon customer-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                            </div>
+                            <div class="feature-info">
+                                <h4>Instant QR Scanner</h4>
+                                <p>Walk into a store, scan any product QR label using the built-in scanner, and view the price and details instantly.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon customer-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            </div>
+                            <div class="feature-info">
+                                <h4>Live Digital Basket</h4>
+                                <p>Manage item quantities, review automatic coupon discounts, and see tax (GST) calculations in real time.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon customer-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            </div>
+                            <div class="feature-info">
+                                <h4>Razorpay UPI Checkout</h4>
+                                <p>Pay immediately on your phone via UPI or cards. Skip physical checkout lines and walk out with verification.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Simulator Section -->
+        <section id="simulator" class="simulator-section">
+            <div class="simulator-glow-1"></div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Live Playground</span>
+                    <h2 class="section-title">Experience the Platform Live</h2>
+                    <p class="section-subtitle">Interact with the real-time simulation below. Add items in Customer mode, complete mock checkouts, and see updates in Owner mode.</p>
+                </div>
+
+                <div class="playground-wrapper">
+                    <!-- Left Column: Product Shelf / Instructions -->
+                    <div class="playground-controls glass-card">
+                        <div class="control-tabs">
+                            <button class="control-tab-btn active" id="tab-cust-controls" onclick="switchSimulatorRole('customer')">Customer View Shelf</button>
+                            <button class="control-tab-btn" id="tab-owner-controls" onclick="switchSimulatorRole('owner')">Owner Control Panel</button>
+                        </div>
+
+                        <!-- Customer Instructions / Shelf -->
+                        <div class="control-pane active" id="pane-customer-controls">
+                            <h3>Product QR Code Catalog</h3>
+                            <p class="pane-help">Click <strong>"Scan Code"</strong> to simulate scanning the product's unique QR code using the customer app on the right.</p>
+                            
+                            <div class="shelf-grid" id="shelf-products-container">
+                                <!-- Dynamic products injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Owner Control Panel -->
+                        <div class="control-pane" id="pane-owner-controls">
+                            <h3>Store Inventory Control</h3>
+                            <p class="pane-help">Add new items below. SmartQR will instantly generate their custom QR code. You can then switch back to Customer mode to scan them!</p>
+                            
+                            <form id="owner-add-product-form" class="form-container">
+                                <div class="form-group">
+                                    <label for="new-prod-name">Product Name</label>
+                                    <input type="text" id="new-prod-name" placeholder="e.g. Mechanical Keyboard" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label for="new-prod-price">Price (₹)</label>
+                                        <input type="number" id="new-prod-price" placeholder="999" min="1" required>
+                                    </div>
+                                    <div class="form-group col">
+                                        <label for="new-prod-stock">Stock Qty</label>
+                                        <input type="number" id="new-prod-stock" placeholder="25" min="1" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label for="new-prod-discount">Discount (%)</label>
+                                        <input type="number" id="new-prod-discount" placeholder="0" min="0" max="90" value="0">
+                                    </div>
+                                    <div class="form-group col">
+                                        <label for="new-prod-tax">GST (%)</label>
+                                        <select id="new-prod-tax">
+                                            <option value="0">0%</option>
+                                            <option value="5">5%</option>
+                                            <option value="12">12%</option>
+                                            <option value="18" selected>18%</option>
+                                            <option value="28">28%</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">Generate Product & QR</button>
+                            </form>
+
+                            <div class="owner-console">
+                                <div class="console-title">Appwrite Cloud Operations</div>
+                                <div class="console-logs" id="console-logs-container">
+                                    <div class="log-line text-muted">[System] Ready for cloud database operations.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Simulated Phone -->
+                    <div class="playground-device">
+                        <div class="phone-frame animate-float">
+                            <div class="phone-case">
+                                <div class="phone-screen-viewport">
+                                    <div class="phone-top-bar">
+                                        <span class="phone-time" id="sim-clock">14:18</span>
+                                        <div class="phone-notch"></div>
+                                        <div class="phone-status-icons">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Screens Switcher -->
+                                    <div class="phone-screen-content-wrapper">
+                                        
+                                        <!-- Screen 1: Customer View (Cart & Checkout) -->
+                                        <div class="phone-screen active-screen" id="screen-customer">
+                                            <div class="app-screen-header">
+                                                <div class="store-badge">
+                                                    <span class="store-dot"></span>
+                                                    <span>Metro Retail Mart</span>
+                                                </div>
+                                                <button class="icon-btn" onclick="clearCart()" title="Clear Cart">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                                                </button>
+                                            </div>
+
+                                            <div class="app-screen-body scrollable" id="customer-cart-body">
+                                                <!-- Empty state -->
+                                                <div class="empty-cart-state" id="empty-cart-view">
+                                                    <div class="empty-icon-glow">
+                                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                                                    </div>
+                                                    <h4>Your cart is empty</h4>
+                                                    <p>Click "Scan Code" on any product from the catalog shelf to add items!</p>
+                                                </div>
+
+                                                <!-- Cart items container -->
+                                                <div class="cart-items-list hidden" id="cart-items-list-container">
+                                                    <!-- items injected dynamically -->
+                                                </div>
+                                            </div>
+
+                                            <!-- Scanner Viewfinder overlay (simulated) -->
+                                            <div class="scanner-viewfinder-overlay hidden" id="scanner-viewfinder">
+                                                <div class="viewfinder-rect">
+                                                    <div class="scanner-aim-line"></div>
+                                                    <div class="viewfinder-corners"></div>
+                                                </div>
+                                                <p>Aligning QR Code...</p>
+                                            </div>
+
+                                            <div class="app-screen-footer" id="customer-cart-footer">
+                                                <div class="bill-breakdown">
+                                                    <div class="flex-between">
+                                                        <span>Subtotal</span>
+                                                        <span id="bill-subtotal">₹0.00</span>
+                                                    </div>
+                                                    <div class="flex-between text-emerald">
+                                                        <span>Coupon Discount</span>
+                                                        <span id="bill-discount">-₹0.00</span>
+                                                    </div>
+                                                    <div class="flex-between">
+                                                        <span>GST Tax</span>
+                                                        <span id="bill-tax">₹0.00</span>
+                                                    </div>
+                                                    <div class="divider"></div>
+                                                    <div class="flex-between total-row">
+                                                        <span>Amount Due</span>
+                                                        <span id="bill-total">₹0.00</span>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-primary btn-full btn-glow" id="checkout-btn" onclick="startCheckout()" disabled>Proceed to Pay</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Screen 2: Owner View (Dashboard & Stats) -->
+                                        <div class="phone-screen" id="screen-owner">
+                                            <div class="app-screen-header">
+                                                <div class="owner-badge">
+                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                                    <span>Admin Dashboard</span>
+                                                </div>
+                                                <span class="badge badge-success">Pro Plan</span>
+                                            </div>
+
+                                            <div class="app-screen-body scrollable">
+                                                <!-- Stats grid -->
+                                                <div class="owner-stats-row">
+                                                    <div class="mini-stat-card">
+                                                        <span class="lbl">Gross Sales</span>
+                                                        <span class="num text-gradient-indigo" id="owner-total-sales">₹4,890</span>
+                                                    </div>
+                                                    <div class="mini-stat-card">
+                                                        <span class="lbl">Orders</span>
+                                                        <span class="num" id="owner-order-count">12</span>
+                                                    </div>
+                                                    <div class="mini-stat-card">
+                                                        <span class="lbl">Low Stock</span>
+                                                        <span class="num text-rose" id="owner-low-stock-count">2</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Mini Line Chart Section -->
+                                                <div class="owner-chart-container glass-card">
+                                                    <div class="chart-header">
+                                                        <h5>Revenue Trend</h5>
+                                                        <span class="chart-timeline">Today</span>
+                                                    </div>
+                                                    <div class="svg-chart-wrapper">
+                                                        <svg viewBox="0 0 200 80" class="mini-chart-svg" id="sales-svg-chart">
+                                                            <defs>
+                                                                <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
+                                                                    <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.4"/>
+                                                                    <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.0"/>
+                                                                </linearGradient>
+                                                            </defs>
+                                                            <!-- Chart line path and gradient area -->
+                                                            <path d="M 0,65 Q 40,55 80,68 T 120,40 T 160,25 T 200,10 L 200,80 L 0,80 Z" fill="url(#chart-glow)"/>
+                                                            <path d="M 0,65 Q 40,55 80,68 T 120,40 T 160,25 T 200,10" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+                                                            <!-- Dots for peaks -->
+                                                            <circle cx="200" cy="10" r="3" fill="#10B981"/>
+                                                            <circle cx="160" cy="25" r="2.5" fill="#7C3AED"/>
+                                                        </svg>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Stock List -->
+                                                <div class="owner-inventory-section">
+                                                    <div class="section-title-row">
+                                                        <h5>Product Status</h5>
+                                                        <span class="total-products-label" id="owner-prod-count">4 Products</span>
+                                                    </div>
+                                                    <div class="inventory-small-list" id="owner-inventory-list">
+                                                        <!-- Inventory items injected by JS -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Screen 3: Receipt Screen (Success checkout) -->
+                                        <div class="phone-screen" id="screen-receipt">
+                                            <div class="receipt-glow"></div>
+                                            <div class="app-screen-body scrollable receipt-body">
+                                                <div class="receipt-success-icon">
+                                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3">
+                                                        <polyline points="20 6 9 17 4 12"/>
+                                                    </svg>
+                                                </div>
+                                                <h3>Payment Approved!</h3>
+                                                <p class="receipt-status-text">Receipt generated via Appwrite Function</p>
+                                                <div class="receipt-bill-card">
+                                                    <div class="receipt-header">
+                                                        <div class="receipt-store-title">Metro Retail Mart</div>
+                                                        <div class="receipt-date" id="receipt-date-field">05-Jul-2026 14:18</div>
+                                                        <div class="receipt-id" id="receipt-id-field">TXN-984392842</div>
+                                                    </div>
+                                                    <div class="divider-dashed"></div>
+                                                    <div class="receipt-items-container" id="receipt-items-list">
+                                                        <!-- dynamic item list -->
+                                                    </div>
+                                                    <div class="divider-dashed"></div>
+                                                    <div class="receipt-summary">
+                                                        <div class="flex-between">
+                                                            <span>Subtotal</span>
+                                                            <span id="receipt-subtotal">₹0.00</span>
+                                                        </div>
+                                                        <div class="flex-between text-emerald">
+                                                            <span>Coupon Discount</span>
+                                                            <span id="receipt-discount">-₹0.00</span>
+                                                        </div>
+                                                        <div class="flex-between">
+                                                            <span>GST (18%)</span>
+                                                            <span id="receipt-tax">₹0.00</span>
+                                                        </div>
+                                                        <div class="divider"></div>
+                                                        <div class="flex-between bold-row total-amount-line">
+                                                            <span>Total Paid</span>
+                                                            <span id="receipt-total">₹0.00</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-outline btn-full" onclick="backToCart()">New Scan</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Screen 4: Razorpay Gateway Checkout Modal (Overlay inside phone) -->
+                                        <div class="razorpay-modal hidden" id="razorpay-checkout-modal">
+                                            <div class="razorpay-card">
+                                                <div class="razorpay-header-row">
+                                                    <div class="rzp-logo">
+                                                        <svg width="24" height="24" viewBox="0 0 100 100" fill="#000000"><path d="M78.6 15L43.8 54h25.4L87 15H78.6z M59.6 15L24.8 54h25.4L68 15H59.6z M40.6 15L5.8 54h25.4L49 15H40.6z M6 68.6v16.4h88V68.6H6z" fill="#0070e0"/></svg>
+                                                        <span>razorpay</span>
+                                                    </div>
+                                                    <div class="rzp-amount" id="rzp-total-amount">₹1,099.00</div>
+                                                </div>
+                                                <div class="rzp-store-info">
+                                                    <strong>Metro Retail Mart</strong>
+                                                    <span>Order ID: order_appwrite_987</span>
+                                                </div>
+                                                <div class="rzp-methods">
+                                                    <div class="rzp-method-title">Select UPI App</div>
+                                                    <button class="rzp-method-btn" onclick="completePayment('GPay')">
+                                                        <span class="upi-logo-gpay">G</span>
+                                                        <span>Google Pay</span>
+                                                    </button>
+                                                    <button class="rzp-method-btn" onclick="completePayment('PhonePe')">
+                                                        <span class="upi-logo-phonepe">P</span>
+                                                        <span>PhonePe</span>
+                                                    </button>
+                                                    <button class="rzp-method-btn" onclick="completePayment('Paytm')">
+                                                        <span class="upi-logo-paytm">Py</span>
+                                                        <span>Paytm UPI</span>
+                                                    </button>
+                                                    <button class="rzp-method-btn method-secondary" onclick="completePayment('Mock UPI Gateway')">
+                                                        <span>Simulate Instant Success</span>
+                                                    </button>
+                                                </div>
+                                                <button class="rzp-cancel-btn" onclick="cancelPayment()">Cancel Payment</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Architecture Section -->
+        <section id="architecture" class="architecture-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Robust Infrastructure</span>
+                    <h2 class="section-title">Production-Ready Architecture</h2>
+                    <p class="section-subtitle">A highly secure serverless architecture utilizing Appwrite Cloud and Flutter for scalable, atomic billing operations.</p>
+                </div>
+
+                <div class="architecture-graphic glass-card">
+                    <div class="architecture-svg-container">
+                        <!-- Custom SVG flow chart showing Client App -> Appwrite Functions -> Database/Storage/Payment -->
+                        <svg viewBox="0 0 800 400" width="100%" height="100%" class="architect-svg">
+                            <!-- Definitions for filters/gradients -->
+                            <defs>
+                                <linearGradient id="indigo-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/>
+                                </linearGradient>
+                                <linearGradient id="emerald-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/>
+                                </linearGradient>
+                                <linearGradient id="rose-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#F43F5E"/>
+                                </linearGradient>
+                                <filter id="glow-effect" x="-10%" y="-10%" width="120%" height="120%">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#4F46E5" flood-opacity="0.3"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Node 1: Flutter Client -->
+                            <g class="svg-node" transform="translate(40, 150)">
+                                <rect width="180" height="90" rx="12" fill="url(#indigo-grad)" filter="url(#glow-effect)"/>
+                                <text x="90" y="40" fill="white" font-weight="bold" font-size="14" text-anchor="middle">Flutter Mobile App</text>
+                                <text x="90" y="60" fill="#E0E7FF" font-size="11" text-anchor="middle">Android & iOS client SDK</text>
+                                <text x="90" y="75" fill="#C7D2FE" font-size="10" font-family="monospace" text-anchor="middle">Riverpod + GoRouter</text>
+                            </g>
+
+                            <!-- Node 2: Appwrite API Gateway -->
+                            <g class="svg-node" transform="translate(310, 150)">
+                                <rect width="180" height="90" rx="12" fill="#1E293B" stroke="#4F46E5" stroke-width="2"/>
+                                <text x="90" y="35" fill="white" font-weight="bold" font-size="14" text-anchor="middle">Appwrite Backend</text>
+                                <text x="90" y="55" fill="#94A3B8" font-size="11" text-anchor="middle">Security Rules & Router</text>
+                                <text x="90" y="72" fill="#818CF8" font-weight="600" font-size="10" font-family="monospace" text-anchor="middle">cloud.appwrite.io</text>
+                            </g>
+
+                            <!-- Node 3a: Appwrite Database -->
+                            <g class="svg-node" transform="translate(580, 40)">
+                                <rect width="180" height="75" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+                                <text x="90" y="30" fill="white" font-weight="bold" font-size="13" text-anchor="middle">Appwrite Database</text>
+                                <text x="90" y="50" fill="#94A3B8" font-size="10" text-anchor="middle">10 Collections (Carts, Orders,</text>
+                                <text x="90" y="63" fill="#94A3B8" font-size="10" text-anchor="middle">Products, Payments, Stores)</text>
+                            </g>
+
+                            <!-- Node 3b: Appwrite Functions -->
+                            <g class="svg-node" transform="translate(580, 160)">
+                                <rect width="180" height="75" rx="8" fill="url(#emerald-grad)"/>
+                                <text x="90" y="30" fill="white" font-weight="bold" font-size="13" text-anchor="middle">Cloud Functions</text>
+                                <text x="90" y="48" fill="#ECFDF5" font-size="10" text-anchor="middle">verifyPayment, calculateBill,</text>
+                                <text x="90" y="61" fill="#D1FAE5" font-size="10" font-family="monospace" text-anchor="middle">deductStock, createOrder</text>
+                            </g>
+
+                            <!-- Node 3c: Razorpay Gateway -->
+                            <g class="svg-node" transform="translate(580, 280)">
+                                <rect width="180" height="75" rx="8" fill="#1E293B" stroke="url(#rose-grad)" stroke-width="1.5"/>
+                                <text x="90" y="30" fill="white" font-weight="bold" font-size="13" text-anchor="middle">Razorpay API</text>
+                                <text x="90" y="48" fill="#94A3B8" font-size="10" text-anchor="middle">UPI Intent Checkout</text>
+                                <text x="90" y="61" fill="#FCA5A5" font-size="10" text-anchor="middle">Server Signature Validation</text>
+                            </g>
+
+                            <!-- Connective lines / Arrows -->
+                            <!-- Client to Appwrite -->
+                            <path d="M 220 195 L 310 195" fill="none" stroke="#6366F1" stroke-width="3" marker-end="url(#arrow)"/>
+                            <text x="265" y="185" fill="#818CF8" font-size="10" font-weight="600" text-anchor="middle">SSL HTTPS</text>
+
+                            <!-- Appwrite to DB -->
+                            <path d="M 490 175 L 530 175 L 530 80 L 580 80" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+                            
+                            <!-- Appwrite to Functions -->
+                            <path d="M 490 195 L 580 195" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#arrow)"/>
+                            
+                            <!-- Appwrite to Payments -->
+                            <path d="M 490 215 L 530 215 L 530 320 L 580 320" fill="none" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrow)"/>
+
+                            <!-- Arrow marker definition -->
+                            <defs>
+                                <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366F1"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Simple Plans</span>
+                    <h2 class="section-title">Flexible Pricing for Every Store</h2>
+                    <p class="section-subtitle">Start organizing your billing queues today. Choose a plan that scales with your retail business.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Plan 1: Trial -->
+                    <div class="pricing-card glass-card">
+                        <div class="plan-header">
+                            <h4>Basic Trial</h4>
+                            <div class="price-container">
+                                <span class="price-symbol">₹</span>
+                                <span class="price-val">0</span>
+                                <span class="price-period">/30 days</span>
+                            </div>
+                            <p>Perfect for testing the waters and small setups.</p>
+                        </div>
+                        <ul class="plan-features">
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>1 Store Location</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Up to 50 Products</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>In-app Basic Statistics</span>
+                            </li>
+                            <li class="disabled">
+                                <svg class="cross-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>Batch PDF QR Export</span>
+                            </li>
+                            <li class="disabled">
+                                <svg class="cross-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>Razorpay Payment Gateway</span>
+                            </li>
+                        </ul>
+                        <a href="#simulator" class="btn btn-outline btn-full">Start Free Trial</a>
+                    </div>
+
+                    <!-- Plan 2: Pro (Recommended) -->
+                    <div class="pricing-card glass-card pro-plan-card">
+                        <div class="popular-tag">Most Popular</div>
+                        <div class="plan-header">
+                            <h4>Retailer Pro</h4>
+                            <div class="price-container">
+                                <span class="price-symbol">₹</span>
+                                <span class="price-val">499</span>
+                                <span class="price-period">/month</span>
+                            </div>
+                            <p>For active retailers requiring high queue turnover.</p>
+                        </div>
+                        <ul class="plan-features">
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>3 Store Locations</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Unlimited Products</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Interactive Sales Analytics</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Batch PDF QR Code Export</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Razorpay Merchant Integration</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>SMS Low-Stock Notifications</span>
+                            </li>
+                        </ul>
+                        <a href="#simulator" class="btn btn-primary btn-full btn-glow">Get Pro Access</a>
+                    </div>
+
+                    <!-- Plan 3: Enterprise -->
+                    <div class="pricing-card glass-card">
+                        <div class="plan-header">
+                            <h4>Enterprise</h4>
+                            <div class="price-container">
+                                <span class="price-val">Custom</span>
+                            </div>
+                            <p>For supermarket chains and major shopping outlets.</p>
+                        </div>
+                        <ul class="plan-features">
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Unlimited Store Locations</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Unlimited Products</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Dedicated Appwrite Server</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>White-label Custom Branding</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Dedicated 24/7 Phone Support</span>
+                            </li>
+                        </ul>
+                        <a href="mailto:support@smartqrbilling.com" class="btn btn-outline btn-full">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Answers</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Everything you need to know about setting up and running SmartQR Billing.</p>
+                </div>
+
+                <div class="faq-accordion-container">
+                    <div class="faq-item glass-card">
+                        <button class="faq-question">
+                            <span>How do customers scan products without downloading the app?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Customers can access the scanner directly through a mobile-optimized web browser version of the portal, or they can use the lightweight Customer APK. When they scan the store's entry QR, it logs their browser session in Appwrite and allows them to scan items directly through their web browser using standard WebRTC camera APIs.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card">
+                        <button class="faq-question">
+                            <span>What UPI payment providers are supported?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We leverage Razorpay's Flutter and Web SDKs, which fully support UPI Deep Linking (Google Pay, PhonePe, Paytm, BHIM, etc.). It also supports card payments, net banking, and corporate wallets. Transaction routing is completed instantly to the store owner's configured VPA/UPI address.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card">
+                        <button class="faq-question">
+                            <span>Is the inventory database atomic to prevent double-selling?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, stock adjustments are handled through server-side Appwrite Cloud Functions. When a payment completes, the function runs atomic database transactions to reduce product stock levels, preventing race conditions. If an item runs out during a checkout sequence, the system issues an instant refund and cancels the order.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card">
+                        <button class="faq-question">
+                            <span>How do I print the QR Codes for physical products?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>In the Owner Dashboard, you can select items individually or check all. Pressing "Export PDF" compiles a standardized layout of QR code labels containing the product name, SKU, price, and scannable code. This PDF is uploaded to Appwrite Storage and can be shared, emailed, or printed via any standard printer.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card">
+                        <button class="faq-question">
+                            <span>Can I use this app offline?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The system stores product lists and cart states locally using SharedPreferences on Flutter. Scanning products will pull cached price details if offline, but finalizing the checkout requires an active internet connection to communicate securely with the Appwrite databases and Razorpay payment gateways.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="url(#footer-logo-grad)"/>
+                        <path d="M7 7H13V13H7V7ZM9 9V11H11V9H9Z" fill="white"/>
+                        <path d="M19 7H25V13H19V7ZM21 9V11H23V9H21Z" fill="white"/>
+                        <path d="M7 19H13V25H7V19ZM9 21V23H11V21H9Z" fill="white"/>
+                        <path d="M19 19H21V21H19V19ZM23 23H25V25H23V23ZM23 19H25V21H23V19ZM19 23H21V25H19V23ZM21 21H23V23H21V21Z" fill="white"/>
+                        <path d="M15 7H17V17H15V7ZM15 19H17V25H15V19ZM7 15H25V17H7V15Z" fill="white"/>
+                        <defs>
+                            <linearGradient id="footer-logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#4F46E5"/>
+                                <stop offset="1" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">SmartQR <span class="accent-text">Billing</span></span>
+                </a>
+                <p>Modern queue-free self-checkout billing platform built on Flutter and Appwrite. Say goodbye to queues.</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <div class="footer-links">
+                    <h5>Platform</h5>
+                    <a href="#features">Features</a>
+                    <a href="#simulator">Simulator</a>
+                    <a href="#architecture">Architecture</a>
+                    <a href="#pricing">Pricing</a>
+                </div>
+                <div class="footer-links">
+                    <h5>Resources</h5>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Appwrite Config</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-links">
+                    <h5>Legal</h5>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">PCI DSS Compliance</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>&copy; 2026 SmartQR Billing Inc. All rights reserved.</p>
+                <p>Designed with ❤️ for next-gen retailers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

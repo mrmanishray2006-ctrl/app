@@ -1,0 +1,57 @@
+{
+  "projectId": "YOUR_PROJECT_ID",
+  "projectName": "Smart QR Billing",
+  "functions": [
+    {
+      "name": "create-product-qr",
+      "runtime": "dart-3.3",
+      "path": "functions/create_product_qr",
+      "entrypoint": "lib/main.dart",
+      "events": ["databases.smart_qr_db.collections.products.documents.*.create"],
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "calculate-bill",
+      "runtime": "dart-3.3",
+      "path": "functions/calculate_bill",
+      "entrypoint": "lib/main.dart",
+      "events": [],
+      "timeout": 15,
+      "enabled": true
+    },
+    {
+      "name": "create-order",
+      "runtime": "dart-3.3",
+      "path": "functions/create_order",
+      "entrypoint": "lib/main.dart",
+      "events": [],
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "verify-payment",
+      "runtime": "dart-3.3",
+      "path": "functions/verify_payment",
+      "entrypoint": "lib/main.dart",
+      "events": [],
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "check-subscription",
+      "runtime": "dart-3.3",
+      "path": "functions/check_subscription",
+      "entrypoint": "lib/main.dart",
+      "schedule": "0 0 * * *",
+      "timeout": 60,
+      "enabled": true
+    }
+  ],
+  "databases": [
+    {
+      "databaseId": "smart_qr_db",
+      "name": "Smart QR Database"
+    }
+  ]
+}
